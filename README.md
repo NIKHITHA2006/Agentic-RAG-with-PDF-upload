@@ -1,58 +1,55 @@
 # Agentic RAG with PDF Upload
 
-An intelligent **Retrieval-Augmented Generation (RAG)** application that allows users to upload PDF documents and ask questions about their content using Large Language Models (LLMs).
+A simple Retrieval-Augmented Generation (RAG) application that allows users to upload PDF documents and ask questions based on their content.
 
-The system retrieves relevant information from uploaded documents and generates context-aware answers, making document analysis faster and more efficient.
+The application retrieves relevant information from the uploaded document and uses a Large Language Model (LLM) to generate answers.
 
 ## Features
 
-- **PDF Upload:** Upload PDF documents and interact with their content.
-- **Intelligent Question Answering:** Ask natural-language questions about uploaded documents.
-- **Retrieval-Augmented Generation:** Retrieves relevant document information before generating answers.
-- **LLM Integration:** Uses Groq-powered language models for response generation.
-- **Vector Search:** Finds relevant document content using semantic similarity.
-- **Interactive Interface:** Simple and user-friendly interface built with Gradio.
-- **Context-Aware Responses:** Generates answers based on retrieved document information.
+- Upload PDF documents.
+- Extract and process PDF text.
+- Split documents into smaller chunks.
+- Generate embeddings using Hugging Face.
+- Store and search document embeddings using FAISS.
+- Retrieve relevant content based on user questions.
+- Generate answers using Groq LLM.
+- Interactive chatbot interface using Gradio.
 
 ## Tech Stack
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| LLM Provider | Groq |
-| Framework | LangChain |
-| Vector Database | FAISS |
-| Interface | Gradio |
-| Document Processing | PyPDF |
-| Environment Management | Python dotenv |
-| Deployment | Hugging Face Spaces |
+- **Language:** Python
+- **LLM:** Groq
+- **Framework:** LangChain
+- **Vector Store:** FAISS
+- **Embeddings:** Hugging Face
+- **PDF Processing:** PyPDF
+- **UI:** Gradio
 
-## Architecture
+## How It Works
 
-1. **Document Upload:** The user uploads a PDF document.
-2. **Text Extraction:** Text is extracted from the uploaded PDF.
-3. **Text Processing:** Extracted content is divided into smaller chunks.
-4. **Embedding Generation:** Text chunks are converted into vector embeddings.
-5. **Vector Storage:** Embeddings are stored in FAISS for efficient similarity search.
-6. **Retrieval:** Relevant chunks are retrieved based on the user's question.
-7. **Answer Generation:** The retrieved context is passed to the LLM through Groq to generate a relevant answer.
-8. **Response Display:** The generated answer is displayed through the Gradio interface.
+1. Upload a PDF document.
+2. Extract text from the document.
+3. Split the extracted text into smaller chunks.
+4. Generate vector embeddings for the chunks.
+5. Store embeddings in FAISS.
+6. Search for relevant chunks when a question is asked.
+7. Pass the retrieved context to the Groq LLM.
+8. Display the generated answer.
 
 ## Project Structure
 
 ```text
-Agentic-RAG-with-PDF-upload/
+Agentic_RAG/
 │
 ├── agent.py
 ├── app.py
 ├── config.py
 ├── rag.py
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+## Installation
 
 ### 1. Clone the repository
 
@@ -67,34 +64,20 @@ cd Agentic-RAG-with-PDF-upload
 python -m venv venv
 ```
 
-Activate it:
-
-**Windows:**
-```bash
-venv\Scripts\activate
-```
-
-**Linux / macOS:**
-```bash
-source venv/bin/activate
-```
-
 ### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure API key
 
-Create a `.env` file in the project root directory.
+Create a `.env` file:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 MODEL=llama-3.3-70b-versatile
 ```
-
-Never upload your `.env` file or expose your API key publicly.
 
 ### 5. Run the application
 
@@ -102,27 +85,17 @@ Never upload your `.env` file or expose your API key publicly.
 python app.py
 ```
 
-Open the local Gradio URL displayed in your terminal.
+Open the Gradio URL displayed in the terminal.
 
-## Environment Variables
+## Deployment
 
-| Variable | Description |
-|---|---|
-| `GROQ_API_KEY` | API key used to access Groq models |
-| `MODEL` | Groq model name used for response generation |
+The application is deployed using Hugging Face Spaces.
 
-## Future Enhancements
-
-- Support for multiple PDF uploads.
-- Improved document retrieval and reranking.
-- Conversation memory for multi-turn interactions.
-- Advanced agent-based retrieval workflows.
-- Document summarization and comparison.
+**Live Demo:** https://Nikhii-Agentic-RAG.hf.space
 
 ## Author
 
 **Nikhitha Manivel**
 
-GitHub: [NIKHITHA2006](https://github.com/NIKHITHA2006)
-
+GitHub: https://github.com/NIKHITHA2006
 
