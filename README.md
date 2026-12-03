@@ -125,7 +125,4 @@ Open the local Gradio URL displayed in your terminal.
 
 GitHub: [NIKHITHA2006](https://github.com/NIKHITHA2006)
 
----
-
-If you find this project useful, consider giving the repository a ⭐.
 
